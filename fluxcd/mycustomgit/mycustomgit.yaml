@@ -18,8 +18,24 @@ spec:
   interval: 5m
   chart:
     spec:
-      chart: ./
+      chart: ./customhelm
       sourceRef:
         kind: GitRepository
         name: my-custom-git-repo
         namespace: flux-system
+
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: my-kustom-deployment-thru-kustomization
+  namespace: flux-system
+spec:
+  interval: 1m
+  path: ./customdeployment  
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: my-custom-git-repo
+
+
