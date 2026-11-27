@@ -23,6 +23,9 @@ spec:
         kind: GitRepository
         name: my-custom-git-repo
         namespace: flux-system
+  values:
+    replicaCount: 3
+    
 
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
