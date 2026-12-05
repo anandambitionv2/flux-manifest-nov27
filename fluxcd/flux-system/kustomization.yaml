@@ -4,13 +4,13 @@ resources:
 - gotk-components.yaml
 - gotk-sync.yaml
 
-# patches:
-#   - target:
+patches:
+  - target:
       
-#       kind: Deployment
-#       name: (source-controller|helm-controller)
+      kind: Deployment
+      name: (source-controller|helm-controller)
       
-#     patch: |-
-#       - op: add
-#         path: /spec/template/spec/containers/0/args/-
-#         value: --no-cross-namespace-refs=true
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --no-cross-namespace-refs=true
