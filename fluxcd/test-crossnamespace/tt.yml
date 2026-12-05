@@ -11,4 +11,5 @@ spec:
   sourceRef:
     kind: GitRepository
     name: my-custom-git-repo
+    namespace: flux-system
   targetNamespace: ns-1
