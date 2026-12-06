@@ -57,7 +57,7 @@ metadata:
   namespace: tenant-a
 spec:
   interval: 1m
-  path: ./
+  path: ./customdeployment
   prune: true
   serviceAccountName: tenant-a-reconciler
   sourceRef:
