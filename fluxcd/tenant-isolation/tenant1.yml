@@ -1,0 +1,66 @@
+# 1. Isolated Namespace for the Tenant
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tenant-a
+---
+# 2. Dedicated ServiceAccount inside tenant-a
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tenant-a-reconciler
+  namespace: tenant-a
+---
+# 3. Role granting permissions ONLY inside tenant-a
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: tenant-a-admin
+  namespace: tenant-a
+rules:
+  - apiGroups: ["*"]
+    resources: ["*"]
+    verbs: ["*"]
+---
+# 4. Bind the Role to the ServiceAccount
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tenant-a-reconciler-binding
+  namespace: tenant-a
+subjects:
+  - kind: ServiceAccount
+    name: tenant-a-reconciler
+    namespace: tenant-a
+roleRef:
+  kind: Role
+  name: tenant-a-admin
+  apiGroup: rbac.authorization.k8s.io
+---
+# 5. Tenant's GitRepository (must be in tenant-a due to --no-cross-namespace-refs=true)
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: tenant-a-repo
+  namespace: tenant-a
+spec:
+  interval: 1m
+  url: https://github.com/anandambitionv2/custom-helm-nov27.git
+  ref:
+    branch: main
+---
+# 6. Tenant's Kustomization (locked to tenant-a-reconciler)
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: tenant-a-sync-kustomization
+  namespace: tenant-a
+spec:
+  interval: 1m
+  path: ./
+  prune: true
+  serviceAccountName: tenant-a-reconciler
+  sourceRef:
+    kind: GitRepository
+    name: tenant-a-repo
+  targetNamespace: tenant-a
