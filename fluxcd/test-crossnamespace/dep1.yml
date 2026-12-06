@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: test-dep1-pod
+  namespace: ns-1
   labels:
     app: test-nginx
 spec:
