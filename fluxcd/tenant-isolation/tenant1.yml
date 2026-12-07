@@ -59,7 +59,7 @@ spec:
   interval: 1m
   path: ./customdeployment
   prune: true
-  # serviceAccountName: tenant-a-reconciler
+  serviceAccountName: tenant-a-reconciler
   sourceRef:
     kind: GitRepository
     name: tenant-a-repo
