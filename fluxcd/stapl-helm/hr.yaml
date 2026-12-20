@@ -1,0 +1,16 @@
+apiversion: helm.toolkit.fluxcd.io/v2beta1
+kind: HelmRelease
+metadata:
+  name: my-stapl-helm-release-1
+  namespace: tenants-stapl-clone  
+spec:
+  interval: 1m
+  chart:
+    spec:
+      chart: my-stapl-helm-chart
+      sourceRef:
+        kind: GitRepository
+        name: my-stapl-template-git-repo
+        namespace: tenants-stapl-clone
+      interval: 1m
+      version: 0.1.0
