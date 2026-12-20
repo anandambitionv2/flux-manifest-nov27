@@ -1,0 +1,10 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: my-stapl-template-git-repo
+  namespace: tenants-stapl-clone
+spec:
+  interval: 1m
+  url: https://github.com/anandambitionv2/masterhelmstlep.git
+  ref:
+    branch: main
