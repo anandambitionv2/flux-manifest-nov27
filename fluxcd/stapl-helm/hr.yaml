@@ -5,12 +5,36 @@ metadata:
   namespace: tenants-stapl-clone
 spec:
   interval: 1m
+  serviceAccountName: mycustom-svcaccount
   chart:
     spec:
       chart: ./cluster-tenants/azure
+      reconcileStrategy: Revision
       sourceRef:
         kind: GitRepository
         name: my-stapl-template-git-repo
         namespace: tenants-stapl-clone
       interval: 1m
       version: 0.1.0
+  values:
+    common:
+      labels: {}
+      defaults:
+        fluxApiVersions:
+          gitRepo: v1
+        gitRepo:
+          interval: 1m
+          branch: main
+          timeout: 60s
+          ignore: |
+            /*.md
+          includeRepositories:
+            - repository:
+                name: base-repo
+              toPath: ./base
+        esBundle:
+          url: https://github.com
+          tag: v1.0.0
+          interval: 5m
+          timeout: 60s
+    tenants: {}
