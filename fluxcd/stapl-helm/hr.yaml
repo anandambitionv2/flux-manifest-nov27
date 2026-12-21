@@ -16,21 +16,4 @@ spec:
         namespace: tenants-stapl-clone
       interval: 1m
       version: 0.1.0
-  values:
-    common:
-      labels: {}
-      defaults:
-        fluxApiVersions:
-          gitRepo: v1
-        gitRepo:
-          interval: 1m
-          branch: main
-          timeout: 60s
-          ignore: |
-            /*.md
-          includeRepositories:
-            - repository:
-                name: base-repo
-              toPath: ./base
-      
-    tenants: {}
+ 
