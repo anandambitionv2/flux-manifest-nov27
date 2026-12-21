@@ -16,4 +16,13 @@ spec:
         namespace: tenants-stapl-clone
       interval: 1m
       version: 0.1.0
- 
+  values:
+    tenants:
+      team-anand-1st:
+        envs:
+          dev:
+            flux:
+              gitRepos:
+                - name: alpha-app-repo
+                  url: https://github.com/anandambitionv2/tenant-anand-repo.git
+                  branch: main
