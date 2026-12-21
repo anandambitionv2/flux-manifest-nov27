@@ -21,7 +21,7 @@ patches:
     patch: |-
       - op: add
         path: /spec/template/spec/containers/0/args/-
-        value: --default-service-account=default
+        value: --default-service-account=mycustom-svcaccount
 
   # 3. Block remote Git bases inside kustomization.yaml files
   - target:
