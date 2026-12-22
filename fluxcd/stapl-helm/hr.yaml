@@ -26,3 +26,13 @@ spec:
                 - name: alpha-app-repo
                   url: https://github.com/anandambitionv2/tenant-anand-repo.git
                   branch: main
+              kustomizations:
+                - name: anand-app-kustomization
+                  interval: 1m
+                  path: ./
+                  prune: true
+                  targetNamespace: team-anand-1st-dev 
+                  sourceRef:
+                    
+                    name: alpha-app-repo
+                    namespace: team-anand-1st-dev 
