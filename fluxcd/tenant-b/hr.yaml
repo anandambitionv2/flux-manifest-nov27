@@ -36,3 +36,22 @@ spec:
                     
                     name: alpha-app-repo
                     namespace: b-qa
+
+      c: 
+        envs:
+          qa:
+            flux:
+              gitRepos:
+                - name: alpha-app-repo
+                  url: https://github.com/anandambitionv2/tenant-anand-repo.git
+                  branch: main
+              kustomizations:
+                - name: anand-app-kustomization
+                  interval: 1m
+                  path: ./
+                  prune: true
+                  targetNamespace: c-qa
+                  sourceRef:
+                    
+                    name: alpha-app-repo
+                    namespace: c-qa
