@@ -1,0 +1,38 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: tenant-b-hr
+  namespace: tenants-stapl-clone
+spec:
+  interval: 1m
+  serviceAccountName: mycustom-svcaccount
+  chart:
+    spec:
+      chart: ./cluster-tenants/azure
+      reconcileStrategy: Revision
+      sourceRef:
+        kind: GitRepository
+        name: my-stapl-template-git-repo
+        namespace: tenants-stapl-clone
+      interval: 1m
+      version: 0.1.0
+  values:
+    tenants:
+      b:
+        envs:
+          qa:
+            flux:
+              gitRepos:
+                - name: alpha-app-repo
+                  url: https://github.com/anandambitionv2/tenant-anand-repo.git
+                  branch: main
+              kustomizations:
+                - name: anand-app-kustomization
+                  interval: 1m
+                  path: ./
+                  prune: true
+                  targetNamespace: b-qa
+                  sourceRef:
+                    
+                    name: alpha-app-repo
+                    namespace: b-qa
