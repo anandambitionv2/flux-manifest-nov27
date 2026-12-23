@@ -9,4 +9,4 @@ roleRef:
 subjects:
   - kind: ServiceAccount
     name: mycustom-svcaccount
-    namespace: tenants-stapl-clone
+    namespace: nginx-ingress-dev
