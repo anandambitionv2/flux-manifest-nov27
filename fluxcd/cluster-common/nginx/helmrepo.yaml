@@ -1,0 +1,9 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: nginx-helm-repo
+  namespace: nginx-ingress-dev
+spec:
+  url: oci://ghcr.io/nginx/charts 
+  type: oci
+  interval: 1m
