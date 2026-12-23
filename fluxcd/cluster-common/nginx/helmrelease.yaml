@@ -2,7 +2,7 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: my-stapl-helm-release-1
-  namespace: ngins-ingress-dev
+  namespace: nginx-ingress-dev
 spec:
   interval: 1m
   serviceAccountName: mycustom-svcaccount
