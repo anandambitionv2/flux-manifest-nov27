@@ -1,0 +1,10 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: stp-jaks-gitrepo
+  namespace: jenkins
+spec:
+  interval: 1m
+  url: https://github.com/anandambitionv2/stp-jaks.git
+  ref:
+    branch: main
