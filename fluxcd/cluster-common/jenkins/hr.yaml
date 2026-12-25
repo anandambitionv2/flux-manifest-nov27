@@ -8,7 +8,7 @@ spec:
   # serviceAccountName: mycustom-svcaccount
   chart:
     spec:
-      chart: ./
+      chart: ./v1
       reconcileStrategy: Revision
       sourceRef:
         kind: GitRepository
