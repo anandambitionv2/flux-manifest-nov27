@@ -2,4 +2,4 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: mycustom-svcaccount
-  namespace: nginx-ingress-dev
+  namespace: jenkins

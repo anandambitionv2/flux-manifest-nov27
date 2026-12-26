@@ -9,4 +9,4 @@ roleRef:
 subjects:
   - kind: ServiceAccount
     name: mycustom-svcaccount
-    namespace: nginx-ingress-dev
+    namespace: jenkins
