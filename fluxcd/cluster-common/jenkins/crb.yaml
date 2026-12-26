@@ -1,7 +1,7 @@
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: mycustom-crb
+  name: mycustom-crb-jenkins
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
