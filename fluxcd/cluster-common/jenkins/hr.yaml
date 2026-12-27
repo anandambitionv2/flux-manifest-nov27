@@ -15,4 +15,4 @@ spec:
         name: stp-jaks-gitrepo
         namespace: jenkins
       interval: 1m
-      version: 1.0.1
+      version: 1.0.2
