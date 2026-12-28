@@ -9,26 +9,26 @@ spec:
   ref:
     branch: main
 ---
-apiVersion: helm.toolkit.fluxcd.io/v2
-kind: HelmRelease
-metadata:
-  name: my-custom-helm-release-1
-  namespace: default
-spec:
-  interval: 1m
-  chart:
-    spec:
-      chart: ./customhelm
-      reconcileStrategy: "Revision"
-      sourceRef:
-        kind: GitRepository
-        name: my-custom-git-repo
-        namespace: flux-system
-  values:
-    replicaCount: 3
+# apiVersion: helm.toolkit.fluxcd.io/v2
+# kind: HelmRelease
+# metadata:
+#   name: my-custom-helm-release-1
+#   namespace: default
+# spec:
+#   interval: 1m
+#   chart:
+#     spec:
+#       chart: ./customhelm
+#       reconcileStrategy: "Revision"
+#       sourceRef:
+#         kind: GitRepository
+#         name: my-custom-git-repo
+#         namespace: flux-system
+#   values:
+#     replicaCount: 3
 
-    podinfo:
-     replicaCount: 2
+#     podinfo:
+#      replicaCount: 2
     
 
 ---
