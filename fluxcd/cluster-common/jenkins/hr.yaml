@@ -5,7 +5,6 @@ metadata:
   namespace: jenkins
 spec:
   interval: 1m
-  # serviceAccountName: mycustom-svcaccount
   chart:
     spec:
       chart: ./v1
@@ -24,4 +23,8 @@ spec:
           repository: jenkins/jenkins
           tag: "2.580.3-jdk25"
           pullPolicy: IfNotPresent
-    
+        # Allows jenkins-plugin-cli to upgrade pinned default plugins (like configuration-as-code)
+        # to satisfy newer transitive dependencies automatically
+        installLatestPlugins: true
+        installLatestSpecifiedPlugins: true
+        
