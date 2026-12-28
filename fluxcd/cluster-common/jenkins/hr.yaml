@@ -16,3 +16,12 @@ spec:
         namespace: jenkins
       interval: 1m
       version: 1.0.3
+  values:
+    jenkins:
+      controller:
+        image:
+          registry: docker.io
+          repository: jenkins/jenkins
+          tag: "2.580.3-jdk25"
+          pullPolicy: IfNotPresent
+    
